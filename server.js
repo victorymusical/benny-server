@@ -15,7 +15,20 @@ dotenv.config();
 
 const app = express();
 
-app.use(cors());
+// CORS allowlist: only the Victory storefront and its Shopify preview domains
+// may call this API from a browser. Requests with no Origin header (same-origin
+// pages served by this server, and server-to-server calls) are unaffected.
+const ALLOWED_ORIGINS = new Set([
+  "https://victorymusical.com",
+  "https://www.victorymusical.com",
+  "https://llord-music.myshopify.com"
+]);
+app.use(cors({
+  origin: (origin, callback) => {
+    if (!origin || ALLOWED_ORIGINS.has(origin)) return callback(null, true);
+    return callback(null, false);
+  }
+}));
 app.use(express.json());
 app.use("/api/chat", chatRoutes);
 app.use(express.static("public"));
