@@ -13,7 +13,7 @@
 //   BENNY_EMBEDDING_MODEL  reserved for semantic retrieval (next build)
 
 export const MODELS = {
-  main: process.env.BENNY_MAIN_MODEL || "gpt-4.1",
+  main: process.env.BENNY_MAIN_MODEL || "gpt-4.1-mini", // matches the live chat route default until changed on Railway
   assess: process.env.BENNY_ASSESS_MODEL || "gpt-4.1",
   validator: process.env.BENNY_VALIDATOR_MODEL || "gpt-4.1",
   fast: process.env.BENNY_FAST_MODEL || "gpt-4.1-mini",

@@ -6,6 +6,7 @@ import { TOOL_DEFINITIONS, executeTool, getCatalogStats } from "../services/benn
 import { findByHandle, slim } from "../services/catalogSearch.js";
 import { runAssessment } from "../services/assessment.js";
 import { validateFit } from "../services/validator.js";
+import { MODELS, chatComplete } from "../services/models.js";
 
 const router = express.Router();
 
@@ -329,8 +330,8 @@ router.post("/", async (req, res) => {
     let final = null;
 
     for (let round = 0; round < MAX_TOOL_ROUNDS; round++) {
-      const response = await client.chat.completions.create({
-        model: "gpt-4.1-mini",
+      const response = await chatComplete(client, {
+        model: MODELS.main,
         temperature: 0.4,
         messages: working,
         tools: TOOL_DEFINITIONS,
@@ -367,8 +368,8 @@ router.post("/", async (req, res) => {
     }
 
     if (!final) {
-      const wrap = await client.chat.completions.create({
-        model: "gpt-4.1-mini",
+      const wrap = await chatComplete(client, {
+        model: MODELS.main,
         temperature: 0.4,
         messages: [...working, { role: "system", content: "Give your final JSON answer now. No more tools." }],
         response_format: { type: "json_object" }
@@ -407,8 +408,8 @@ router.post("/", async (req, res) => {
     if (validatorRejectedSomething) {
       // The reply text likely mentions products that just got stripped.
       // One repair call: rewrite around the verdicts. Server still enforces.
-      const repair = await client.chat.completions.create({
-        model: "gpt-4.1-mini",
+      const repair = await chatComplete(client, {
+        model: MODELS.main,
         temperature: 0.4,
         messages: [
           ...working,
