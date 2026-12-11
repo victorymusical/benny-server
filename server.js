@@ -2,7 +2,6 @@ import express from "express";
 import cors from "cors";
 import dotenv from "dotenv";
 import chatRoutes from "./routes/chat.js";
-import debugRoutes from "./routes/debug.js";
 import adminRoutes from "./routes/admin.js";
 import {
   loadCatalogFromDisk,
@@ -32,7 +31,6 @@ app.use(cors({
 app.use(express.json());
 app.use("/api/chat", chatRoutes);
 app.use(express.static("public"));
-app.use("/api/debug", debugRoutes);
 app.use("/api/admin", adminRoutes);
 
 app.get("/", (req, res) => {
